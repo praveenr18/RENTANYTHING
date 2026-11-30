@@ -1,73 +1,139 @@
-const User = require("../models/user")
-
-const registerUser = async(req, res) =>{
-    try{
-        const { username, email, password, age} = req.body
-        if (!username || !email || !password || !age) {
-            return res.status(400).json({
-                success: false,
-                message: "All fields are Required"
-            })
-        }
-
-        const existingUser = await User.findOne({ email })
-
-        if (existingUser) {
-            return res.status(409).json({
-                success: false,
-                exist: true,
-                message: "User already exists",
-                data: email
-            })
-
-       
-        }
-
-        const data = new User({
-            username,
-            email,
-            password,
-            age
-        })
-
-        await data.save()
-        return res.status(200).json({
-            success: true,
-            message: "Data stored successfully",
-            data: data
-        })
-
-    }catch(error){
-        res.status(500).json({
-            success: false,
-            message: "Registraiton failed",
-            data: error
-        })
+const { User, Renter } = require("../models/user")
+const registerRenter = async (req, res) => {
+  try {
+    const { name, email, password, age } = req.body
+    if (!name || !email || !password || !age) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are Required",
+      })
     }
+    const existingRenter = await Renter.findOne({ email })
+    if (existingRenter) {
+      return res.status(409).json({
+        success: false,
+        exist: true,
+        message: "User already exists",
+        data: email,
+      })
+    }
+    const data = new Renter({ username: name, email, password, age })
+    await data.save()
+    return res.status(201).json({
+      success: true,
+      message: "Data stored successfully",
+      data,
+    })
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Registration failed",
+      error: error.message,
+    })
+  }
 }
-const loginuser=async(req,res)=>{
-    const [email,password]=req.body;
-    const user=await User.findone({email})
-    if(!User){
-        return res.status(400).json({
-            sucess:false,
-            message:"no user id found"
-        })
+const loginRenter = async (req, res) => {
+  try {
+    const { email, password } = req.body
+    const renter = await Renter.findOne({ email })
+    if (!renter) {
+      return res.status(400).json({
+        success: false,
+        message: "The user not found",
+      })
+    }
+    if (renter.password !== password) {
+      return res.status(400).json({
+        success: false,
+        message: "The password is wrong",
+      })
+    }
+    return res.status(200).json({
+      success: true,
+      message: "The login successful",
+      userdata: {
+        id: renter._id,
+        username: renter.username,
+        email: renter.email,
+        age: renter.age,
+      },
+    })
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Login failed",
+      error: error.message,
+    })
+  }
+}
+
+const registerOwner = async (req, res) => {
+  try {
+    const { name, email, password, age } = req.body
+    if (!name || !email || !password || !age) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are Required",
+      })
     }
 
-    if(user.password!=password){
-        return res.status(400).json({
-            sucess:false,
-            message:"password is wrong"
-
-        })
+    const existingUser = await User.findOne({ email })
+    if (existingUser) {
+      return res.status(409).json({
+        success: false,
+        exist: true,
+        message: "User already exists",
+        data: email,
+      })
+    }
+    const data = new User({ username: name, email, password, age })
+    await data.save()
+    return res.status(201).json({
+      success: true,
+      message: "Data stored successfully",
+      data,
+    })
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Registration failed",
+      error: error.message,
+    })
+  }
 }
-res.status(200).json({
-    success:true,
-    message:"Login success"
-})
+const loginOwner = async (req, res) => {
+  try {
+    const { email, password } = req.body
+    const user = await User.findOne({ email })
+    if (!user) {
+      return res.status(400).json({
+        success: false,
+        message: "The user not found",
+      })
+    }
+    if (user.password !== password) {
+      return res.status(400).json({
+        success: false,
+        message: "The password is wrong",
+      })
+    }
+    return res.status(200).json({
+      success: true,
+      message: "The login successful",
+      userdata: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        age: user.age,
+      },
+    })
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Login failed",
+      error: error.message,
+    })
+  }
 }
 
-
-
-module.exports = {registerUser}
+module.exports = { registerRenter, loginRenter, registerOwner, loginOwner }
