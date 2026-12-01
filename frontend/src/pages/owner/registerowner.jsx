@@ -1,45 +1,85 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import API from '../../components/api'
-function OwnerLogin() {
+import { registerschema } from "../../components/formschema/registerschema"
+import { useNavigate } from "react-router-dom"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import API from "../../components/api"
+
+function Registerowner() {
   const navigate = useNavigate()
-  const [logindata, setlogindata] = useState({
-    email: "",
-    password: "",
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(registerschema),
   })
-  function handlechange(e) {
-    setlogindata({
-      ...logindata,
-      [e.target.name]: e.target.value,
-    })
-  }
-  const handleSubmit = async (event) => {
-    event.preventDefault()
+
+  const onSubmit2 = async (data) => {
     try {
-      const response = await API.post("/api/users/loginowner", logindata)
+      const response = await API.post("/api/users/registerowner", {
+        name: data.username,
+        email: data.email,
+        password: data.password,
+        age: data.age,
+      })
+
       if (response.data.success === true) {
-        alert("Login Successful")
-        navigate("/ownerdashboard", { state: response.data.userdata })
+        alert("Owner Register successful")
+        navigate("/ownerlogin", { state: data })
       }
     } catch (error) {
-      alert(error.response?.data?.message || error.message || "Login failed")
+      alert(error.response?.data?.message || "Registration failed")
     }
   }
+
   return (
     <>
-      <h1 className="heading">Owner Login Form</h1>
-      <form className="form" onSubmit={handleSubmit}>
-        EMAIL :{" "}
+      <h1 className="heading">RegisterOwner Form</h1>
+
+      <form className="form" onSubmit={handleSubmit(onSubmit2)}>
+        <label>USERNAME :</label>
         <input
-          type="email" className="email"  required  placeholder="Enter your Email here" name="email"  value={logindata.email} onChange={handlechange} />
+          type="text"
+          className="name"
+          placeholder="Enter your Username here"
+          {...register("username")}
+        />
+        <p>{errors.username?.message}</p>
         <br />
-        PASSWORD :{" "}
-        <input type="password" className="password" required  placeholder="Enter your Password here" name="password" value={logindata.password}  onChange={handlechange} />
+
+        <label>EMAIL :</label>
+        <input
+          type="email"
+          className="email"
+          placeholder="Enter your Email here"
+          {...register("email")}
+        />
+        <p>{errors.email?.message}</p>
         <br />
-        <button type="submit" className="button">Submit</button>
+        <label>PASSWORD :</label>
+        <input
+          type="password"
+          className="password"
+          placeholder="Enter your Password here"
+          {...register("password")}
+        />
+        <p>{errors.password?.message}</p>
+        <br />
+        <label>AGE :</label>
+        <input
+          type="number"
+          className="age"
+          placeholder="Enter your Age here"
+          {...register("age", { valueAsNumber: true })}
+        />
+        <p>{errors.age?.message}</p>
+        <br />
+        <button type="submit" className="button">
+          Submit
+        </button>
       </form>
     </>
   )
 }
-
-export default OwnerLogin
+export default Registerowner
