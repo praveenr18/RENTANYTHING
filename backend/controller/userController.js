@@ -6,7 +6,7 @@ const registerRenter = async (req, res) => {
    // if (!name || !email || !password || !age) {
    //   return res.status(400).json({
    //     success: false,
-   //     message: "All fields are Required",
+   //     message: "All fields are Requireddd",
    //   })
   //  }
     const existingRenter = await Renter.findOne({ email })
@@ -26,6 +26,7 @@ const registerRenter = async (req, res) => {
       message: "Data stored successfully",
       data,
     })
+
   } catch (error) {
         if (error.name === "ValidationError") {
         return res.status(400).json({

@@ -31,7 +31,7 @@ function OwnerLogin() {
       <form className="form" onSubmit={handleSubmit}>
         EMAIL :{" "}
         <input
-          type="email" className="email" required placeholder="Enter your Email here" name="email" value={logindata.email} onChange={handlechange}  />
+          type="email" className="email" required placeholder="Enter your Email " name="email" value={logindata.email} onChange={handlechange}  />
         <br />
         PASSWORD :{" "}
         <input
