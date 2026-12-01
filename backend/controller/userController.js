@@ -5,7 +5,7 @@ const registerRenter = async (req, res) => {
     if (!name || !email || !password || !age) {
       return res.status(400).json({
         success: false,
-        message: "All fields are Required",
+        message: "All fields are Required.",
       })
     }
     const existingRenter = await Renter.findOne({ email })

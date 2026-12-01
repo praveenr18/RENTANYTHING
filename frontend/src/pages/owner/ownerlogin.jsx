@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import API from '../../components/api'
+function OwnerLogin() {
+  const navigate = useNavigate()
+  const [logindata, setlogindata] = useState({
+    email: "",
+    password: "",
+  })
+  function handlechange(e) {
+    setlogindata({
+      ...logindata,
+      [e.target.name]: e.target.value,
+    })
+  }
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    try {
+      const response = await API.post("/api/users/loginowner", logindata)
+      if (response.data.success === true) {
+        alert("Login Successful")
+        navigate("/ownerdashboard", { state: response.data.userdata })
+      }
+    } catch (error) {
+      alert(error.response?.data?.message || error.message || "Login failed")
+    }
+  }
+  return (
+    <>
+      <h1 className="heading">Owner Login Form</h1>
+      <form className="form" onSubmit={handleSubmit}>
+        EMAIL :{" "}
+        <input
+          type="email" className="email" required placeholder="Enter your Email here" name="email" value={logindata.email} onChange={handlechange}  />
+        <br />
+        PASSWORD :{" "}
+        <input
+          type="password" className="password" required  placeholder="Enter your Password here"  name="password" value={logindata.password} onChange={handlechange}/>
+        <br />
+        <button type="submit" className="button">Submit</button>
+      </form>
+    </>
+  )
+}
+export default OwnerLogin
