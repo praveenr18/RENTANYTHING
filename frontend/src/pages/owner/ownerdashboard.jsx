@@ -13,7 +13,7 @@ function OwnerDashboard() {
   }
   return (
     <div>
-      <h1>Owner Dashboard!</h1>
+      <h1>Owner Dashboard</h1>
       <h2>Welcome {userdata.username}</h2>
       <p>Email: {userdata.email}</p>
       <button onClick={checkendpoint}>Check API</button>
