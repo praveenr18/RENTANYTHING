@@ -66,7 +66,6 @@ const loginRenter = async (req, res) => {
     })
   }
 }
-
 const registerOwner = async (req, res) => {
   try {
     const { name, email, password, age } = req.body
@@ -135,5 +134,4 @@ const loginOwner = async (req, res) => {
     })
   }
 }
-
 module.exports = { registerRenter, loginRenter, registerOwner, loginOwner }
