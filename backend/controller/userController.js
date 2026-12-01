@@ -1,13 +1,14 @@
 const { User, Renter } = require("../models/user")
+const bcrypt = require("bcrypt")
 const registerRenter = async (req, res) => {
   try {
     const { name, email, password, age } = req.body
-    if (!name || !email || !password || !age) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are Required",
-      })
-    }
+   // if (!name || !email || !password || !age) {
+   //   return res.status(400).json({
+   //     success: false,
+   //     message: "All fields are Required",
+   //   })
+  //  }
     const existingRenter = await Renter.findOne({ email })
     if (existingRenter) {
       return res.status(409).json({
@@ -17,7 +18,8 @@ const registerRenter = async (req, res) => {
         data: email,
       })
     }
-    const data = new Renter({ username: name, email, password, age })
+    const hashedpassword = await bcrypt.hash(password,14);
+    const data = new Renter({ username: name, email, password:hashedpassword, age })
     await data.save()
     return res.status(201).json({
       success: true,
@@ -25,11 +27,25 @@ const registerRenter = async (req, res) => {
       data,
     })
   } catch (error) {
+        if (error.name === "ValidationError") {
+        return res.status(400).json({
+            success: false,
+            message: "Validation error",
+            data: error.message
+        });
+    }
+    if (error.code === 11000) {
+        return res.status(409).json({
+            success: false,
+            message: "Email already exists",
+            data: error.message
+        });
+    }
     return res.status(500).json({
-      success: false,
-      message: "Registration failed",
-      error: error.message,
-    })
+        success: false,
+        message: "Registration failed",
+        data: error.message
+    });
   }
 }
 const loginRenter = async (req, res) => {
@@ -42,7 +58,10 @@ const loginRenter = async (req, res) => {
         message: "The user not found",
       })
     }
-    if (renter.password !== password) {
+    const validpassword = await bcrypt.compare(
+        password,renter.password
+    )
+    if (!validpassword) {
       return res.status(400).json({
         success: false,
         message: "The password is wrong",
@@ -69,12 +88,12 @@ const loginRenter = async (req, res) => {
 const registerOwner = async (req, res) => {
   try {
     const { name, email, password, age } = req.body
-    if (!name || !email || !password || !age) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are Required",
-      })
-    }
+  //  if (!name || !email || !password || !age) {
+  //    return res.status(400).json({
+  //      success: false,
+  //      message: "All fields are Required",
+  //    })
+  //  }
 
     const existingUser = await User.findOne({ email })
     if (existingUser) {
@@ -85,7 +104,8 @@ const registerOwner = async (req, res) => {
         data: email,
       })
     }
-    const data = new User({ username: name, email, password, age })
+    const hashedpassword = await bcrypt.hash(password,14);
+    const data = new User({ username: name, email, password:hashedpassword, age })
     await data.save()
     return res.status(201).json({
       success: true,
@@ -93,11 +113,26 @@ const registerOwner = async (req, res) => {
       data,
     })
   } catch (error) {
+    if (error.name === "ValidationError") {
+        return res.status(400).json({
+            success: false,
+            message: "Validation error",
+            data: error.message
+        });
+    }
+  
+    if (error.code === 11000) {
+        return res.status(409).json({
+            success: false,
+            message: "Email already exists",
+            data: error.message
+        });
+    }
     return res.status(500).json({
-      success: false,
-      message: "Registration failed",
-      error: error.message,
-    })
+        success: false,
+        message: "Registration failed",
+        data: error.message
+    });
   }
 }
 const loginOwner = async (req, res) => {
@@ -110,7 +145,9 @@ const loginOwner = async (req, res) => {
         message: "The user not found",
       })
     }
-    if (user.password !== password) {
+    const validpassword = await bcrypt.compare(
+        password,user.password)
+    if (!validpassword) {
       return res.status(400).json({
         success: false,
         message: "The password is wrong",
@@ -134,4 +171,5 @@ const loginOwner = async (req, res) => {
     })
   }
 }
-module.exports = { registerRenter, loginRenter, registerOwner, loginOwner }
+
+module.exports = { registerRenter, loginRenter, registerOwner, loginOwner, };

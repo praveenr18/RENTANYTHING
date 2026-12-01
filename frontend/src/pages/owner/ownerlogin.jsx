@@ -16,7 +16,7 @@ function OwnerLogin() {
   const handleSubmit = async (event) => {
     event.preventDefault()
     try {
-      const response = await API.post("/api/users/loginowner", logindata)
+      const response = await API.post("/api/users/loginowner", logindata);
       if (response.data.success === true) {
         alert("Login Successful")
         navigate("/ownerdashboard", { state: response.data.userdata })
