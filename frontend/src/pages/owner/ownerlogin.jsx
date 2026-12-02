@@ -18,6 +18,8 @@ function OwnerLogin() {
     try {
       const response = await API.post("/api/users/loginowner", logindata);
       if (response.data.success === true) {
+        localStorage.setItem("token", response.data.token)
+
         alert("Login Successful")
         navigate("/ownerdashboard", { state: response.data.userdata })
       }

@@ -1,4 +1,7 @@
 const { User, Renter } = require("../models/user")
+const jwt = require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 const bcrypt = require("bcrypt")
 const registerRenter = async (req, res) => {
   try {
@@ -68,9 +71,19 @@ const loginRenter = async (req, res) => {
         message: "The password is wrong",
       })
     }
+     console.log("JWT_EXPIRES:",process.env.JWT_EXPIRES)
+        const token = JWT.sign({
+            id : renter._id,
+            role:"renter"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn:process.env.JWT_EXPIRES
+        }
+    )
     return res.status(200).json({
       success: true,
       message: "The login successful",
+      token: token,
       userdata: {
         id: renter._id,
         username: renter.username,
@@ -154,9 +167,19 @@ const loginOwner = async (req, res) => {
         message: "The password is wrong",
       })
     }
+     console.log("JWT_EXPIRES:",process.env.JWT_EXPIRES)
+        const token = JWT.sign({
+            id : user._id,
+            role:"user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn:process.env.JWT_EXPIRES
+        }
+    )
     return res.status(200).json({
       success: true,
       message: "The login successful",
+      token: token,
       userdata: {
         id: user._id,
         username: user.username,

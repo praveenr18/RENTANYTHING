@@ -18,6 +18,7 @@ function RenterLogin() {
     try {
       const response = await API.post("/api/users/loginrenter", logindata)
       if (response.data.success === true) {
+        localStorage.setItem("token", response.data.token)
         alert("Login Successful")
         navigate("/renterdashboard", { state: response.data.userdata })
       }
