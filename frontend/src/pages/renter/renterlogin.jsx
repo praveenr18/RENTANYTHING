@@ -19,13 +19,18 @@ function RenterLogin() {
       const response = await API.post("/api/users/loginrenter", logindata)
       if (response.data.success === true) {
         localStorage.setItem("token", response.data.token)
-        alert("Login Successful")
-        navigate("/renterdashboard", { state: response.data.userdata })
-      }
-    } catch (error) {
-      alert(error.response?.data?.message || error.message || "Login failed")
-    }
-  }
+       const decode=jwtDecode(response.data.token)
+             if(decode.role=="renter"){
+                       alert("Login Successful")
+               navigate("/renterdashboard", { state: response.data.userdata })}
+               else{
+                 alert("login successful")
+               }
+             }
+           } catch (error) {
+             alert(error.response?.data?.message || error.message || "Login failed")
+           }
+         }
   return (
     <>
       <h1 className="heading">Renter  Form</h1>
