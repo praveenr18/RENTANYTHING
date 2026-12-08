@@ -56,6 +56,11 @@ const renterSchema = new mongoose.Schema({
     role: {
         type: String,
         default: "renter"
+    },
+    profilePhotokey:{
+        type: String,
+        default: null
+
     }
 });
 const User = mongoose.model("User", ownerSchema);
