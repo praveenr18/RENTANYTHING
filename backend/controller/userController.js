@@ -42,7 +42,7 @@ const getrenter=async(req,res)=>{
             })
         }
     }
-    const getusersById=async(req,res)=>{
+    const getusersById=async(req,res,next)=>{
     try{
         const userdata=await User.findById(req.user.id).select("-password") 
         res.status(200).json({
@@ -56,7 +56,7 @@ const getrenter=async(req,res)=>{
        next(error)
     }
 }
-const getrenterById=async(req,res)=>{
+const getrenterById=async(req,res,next)=>{
     try{
         const userdata=await Renter.findById(req.user.id).select("-password") 
         res.status(200).json({

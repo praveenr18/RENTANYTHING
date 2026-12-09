@@ -8,7 +8,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 const authRoutes=require("./routes/authRoutes")
-const errormiddleware = require("./middleware/errorhandlingmiddleware")
+const errormiddleware = require("./middleware/errorhandling")
 app.use("/api/users", userRoutes);
 app.use("/api/auth",authRoutes)
 app.use(errormiddleware)
