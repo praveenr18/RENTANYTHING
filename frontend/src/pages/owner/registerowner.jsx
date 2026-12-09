@@ -1,4 +1,4 @@
-import { registerschema } from "../../components/formschema/registerschema"
+import { registerschema } from "../../components/formSchema/registerschema";
 import { useNavigate } from "react-router-dom"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
